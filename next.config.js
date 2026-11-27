@@ -60,47 +60,6 @@ const nextConfig = {
         destination: "/blog",
         permanent: true,
       },
-      // Consolidate thin tutorial subpages into master /tutorials hub
-      {
-        source: "/tutorials/getting-started",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/tutorials/interface-overview",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/tutorials/basic-cropping",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/tutorials/advanced-cropping",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/tutorials/batch-processing",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/tutorials/custom-templates",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/tutorials/quality-settings",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/tutorials/saving-exporting",
-        destination: "/tutorials",
-        permanent: true,
-      },
       // Redundant marketing doorway pages
       {
         source: "/features",
@@ -109,11 +68,6 @@ const nextConfig = {
       },
       {
         source: "/how-it-works",
-        destination: "/tutorials",
-        permanent: true,
-      },
-      {
-        source: "/documentation",
         destination: "/tutorials",
         permanent: true,
       },
@@ -141,6 +95,23 @@ const nextConfig = {
         source: "/data-security",
         destination: "/privacy-policy",
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/sitemap.xml",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/xml; charset=utf-8",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+        ],
       },
     ];
   },

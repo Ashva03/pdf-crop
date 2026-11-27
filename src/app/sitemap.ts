@@ -1,136 +1,138 @@
 import { MetadataRoute } from "next";
 import fs from "fs";
 import path from "path";
+import { execSync } from "child_process";
+
+/**
+ * Retrieves the true last-modified date for a source file.
+ * Prioritizes the latest git commit timestamp of the file,
+ * falling back to the filesystem mtime, then fallbackDate.
+ */
+function getFileLastModified(relativeFilePath: string, fallbackDate?: Date): Date {
+  const fullPath = path.join(process.cwd(), relativeFilePath);
+
+  // 1. Try git log to retrieve the true last commit timestamp
+  try {
+    const gitDate = execSync(`git log -1 --format=%cI -- "${relativeFilePath}"`, {
+      encoding: "utf-8",
+      stdio: ["pipe", "pipe", "ignore"],
+    }).trim();
+
+    if (gitDate) {
+      const parsedDate = new Date(gitDate);
+      if (!isNaN(parsedDate.getTime())) {
+        return parsedDate;
+      }
+    }
+  } catch {
+    // Git unavailable or file not committed yet
+  }
+
+  // 2. Fall back to filesystem modification time
+  try {
+    if (fs.existsSync(fullPath)) {
+      const stats = fs.statSync(fullPath);
+      return stats.mtime;
+    }
+  } catch {
+    // Filesystem read error
+  }
+
+  // 3. Fallback date
+  return fallbackDate || new Date("2026-10-25");
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://pdfcrop.co.in";
-  const defaultDate = new Date("2026-10-25");
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pdfcrop.co.in";
 
-  // Base static routes
-  const staticRoutes: MetadataRoute.Sitemap = [
+  // All public, indexable static routes mapped to their primary source files
+  const publicRoutes: Array<{ route: string; sourceFile: string }> = [
+    // Main landing
+    { route: "", sourceFile: "src/app/page.tsx" },
+
+    // Institutional / Static pages
+    { route: "/about", sourceFile: "src/app/about/page.tsx" },
+    { route: "/contact", sourceFile: "src/app/contact/page.tsx" },
+    { route: "/faq", sourceFile: "src/app/faq/page.tsx" },
+    { route: "/privacy-policy", sourceFile: "src/app/privacy-policy/page.tsx" },
+    { route: "/terms", sourceFile: "src/app/terms/page.tsx" },
+    { route: "/documentation", sourceFile: "src/app/documentation/page.tsx" },
+
+    // Marketplace label croppers
+    { route: "/flipkart-label", sourceFile: "src/app/flipkart-label/page.tsx" },
+    { route: "/amazon-label", sourceFile: "src/app/amazon-label/page.tsx" },
+    { route: "/meesho-label", sourceFile: "src/app/meesho-label/page.tsx" },
+    { route: "/snapdeal-label", sourceFile: "src/app/snapdeal-label/page.tsx" },
+    { route: "/myntra-label", sourceFile: "src/app/myntra-label/page.tsx" },
+
+    // Utility PDF tools
+    { route: "/compress-pdf", sourceFile: "src/app/compress-pdf/page.tsx" },
+    { route: "/edit-pdf", sourceFile: "src/app/edit-pdf/page.tsx" },
+    { route: "/images-to-pdf", sourceFile: "src/app/images-to-pdf/page.tsx" },
+    { route: "/merge-pdf", sourceFile: "src/app/merge-pdf/page.tsx" },
+    { route: "/pdf-to-jpg", sourceFile: "src/app/pdf-to-jpg/page.tsx" },
+
+    // Tutorials hub & subpages
+    { route: "/tutorials", sourceFile: "src/app/tutorials/page.tsx" },
     {
-      url: baseUrl,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 1,
+      route: "/tutorials/getting-started",
+      sourceFile: "src/app/tutorials/getting-started/page.tsx",
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: defaultDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
+      route: "/tutorials/interface-overview",
+      sourceFile: "src/app/tutorials/interface-overview/page.tsx",
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: defaultDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
+      route: "/tutorials/basic-cropping",
+      sourceFile: "src/app/tutorials/basic-cropping/page.tsx",
     },
     {
-      url: `${baseUrl}/faq`,
-      lastModified: defaultDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
+      route: "/tutorials/advanced-cropping",
+      sourceFile: "src/app/tutorials/advanced-cropping/page.tsx",
     },
     {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: defaultDate,
-      changeFrequency: "monthly",
-      priority: 0.5,
+      route: "/tutorials/batch-processing",
+      sourceFile: "src/app/tutorials/batch-processing/page.tsx",
     },
     {
-      url: `${baseUrl}/terms`,
-      lastModified: defaultDate,
-      changeFrequency: "monthly",
-      priority: 0.5,
+      route: "/tutorials/custom-templates",
+      sourceFile: "src/app/tutorials/custom-templates/page.tsx",
     },
     {
-      url: `${baseUrl}/blog`,
-      lastModified: defaultDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
+      route: "/tutorials/quality-settings",
+      sourceFile: "src/app/tutorials/quality-settings/page.tsx",
     },
     {
-      url: `${baseUrl}/tutorials`,
-      lastModified: defaultDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
+      route: "/tutorials/saving-exporting",
+      sourceFile: "src/app/tutorials/saving-exporting/page.tsx",
     },
-    {
-      url: `${baseUrl}/flipkart-label`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/amazon-label`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/meesho-label`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/snapdeal-label`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/myntra-label`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/compress-pdf`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/edit-pdf`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/images-to-pdf`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/merge-pdf`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/pdf-to-jpg`,
-      lastModified: defaultDate,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
+
+    // Blog hub
+    { route: "/blog", sourceFile: "src/app/blog/page.tsx" },
   ];
 
-  // Dynamically load blog posts
-  const blogRoutes: MetadataRoute.Sitemap = [];
+  // Build static route entries with real lastModified and without changefreq/priority
+  const staticEntries: MetadataRoute.Sitemap = publicRoutes.map(({ route, sourceFile }) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: getFileLastModified(sourceFile),
+  }));
+
+  // Build dynamic blog post entries
+  const blogEntries: MetadataRoute.Sitemap = [];
   const registryPath = path.join(process.cwd(), "src", "content", "blog-registry.json");
+
   try {
     if (fs.existsSync(registryPath)) {
       const data = fs.readFileSync(registryPath, "utf8");
       const posts = JSON.parse(data);
-      posts.forEach((post: any) => {
-        blogRoutes.push({
+
+      posts.forEach((post: { slug: string; date?: string }) => {
+        const mdSourceFile = `src/content/blog/${post.slug}.md`;
+        const postFallbackDate = post.date ? new Date(post.date) : undefined;
+
+        blogEntries.push({
           url: `${baseUrl}/blog/${post.slug}`,
-          lastModified: post.date ? new Date(post.date) : defaultDate,
-          changeFrequency: "monthly",
-          priority: 0.8,
+          lastModified: getFileLastModified(mdSourceFile, postFallbackDate),
         });
       });
     }
@@ -138,5 +140,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     console.error("Error reading blog registry for sitemap:", error);
   }
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticEntries, ...blogEntries];
 }

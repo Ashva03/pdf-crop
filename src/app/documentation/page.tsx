@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     images: ['https://pdfcrop.co.in/images/documentation-guide.jpg'],
   },
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };

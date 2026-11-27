@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://pdfcrop.co.in";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pdfcrop.co.in";
 
   return {
     rules: {
