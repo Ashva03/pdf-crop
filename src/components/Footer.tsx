@@ -144,6 +144,16 @@ export default function FooterComponent() {
             <li>
               <Link href="/contact">Contact Support</Link>
             </li>
+            <li>
+              <a
+                href="https://crop.ashvainfo.co.in/"
+                target="_blank"
+                rel="noopener"
+                style={{ color: "#6ee7b7", fontWeight: 600 }}
+              >
+                Ashva Crop (New Site) ↗
+              </a>
+            </li>
           </ul>
         </FooterSection>
         <FooterSection>
@@ -194,6 +204,17 @@ export default function FooterComponent() {
             <li><strong>Location:</strong> Surat, Gujarat, India</li>
             <li><strong>Support:</strong> support@pdfcrop.co.in</li>
             <li><strong>Business:</strong> ashvainfotech3@gmail.com</li>
+            <li>
+              <strong>Sister Site:</strong>{" "}
+              <a
+                href="https://crop.ashvainfo.co.in/"
+                target="_blank"
+                rel="noopener"
+                style={{ color: "#6ee7b7" }}
+              >
+                crop.ashvainfo.co.in ↗
+              </a>
+            </li>
             <li><strong>Hours:</strong> Mon - Fri, 9:00 AM - 6:00 PM IST</li>
           </ul>
         </FooterSection>

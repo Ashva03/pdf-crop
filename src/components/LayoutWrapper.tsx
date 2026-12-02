@@ -1,21 +1,25 @@
-'use client'
+"use client";
 
-import styled from 'styled-components'
-// import Navigation from './Navigation' // Removed unused import
-import FooterComponent from './Footer'
+import styled from "styled-components";
+import FooterComponent from "./Footer";
+import AshvaCropPromoCard from "./AshvaCropPromoCard";
+import AshvaCropPromoModal from "./AshvaCropPromoModal";
 
 const Main = styled.main`
   min-height: calc(100vh - 200px);
-  padding-top: 72px; /* Add padding to offset fixed navbar */
-`
+`;
 
-export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
-    return (
-        <>
-            {/* Navigation is rendered in layout.tsx, no need to render here again */}
-            {/* <Navigation /> */}
-            <Main>{children}</Main>
-            <FooterComponent />
-        </>
-    )
-} 
+export default function LayoutWrapper({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <AshvaCropPromoModal />
+      <Main>{children}</Main>
+      <AshvaCropPromoCard />
+      <FooterComponent />
+    </>
+  );
+}

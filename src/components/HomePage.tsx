@@ -3,7 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import styled from "styled-components";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import AdBanner from "./AdBanner";
+import {
+  ASHVA_CROP_BASE_URL,
+  ASHVA_CROP_FEATURED_TOOLS,
+} from "@/lib/promoTarget";
 import {
   AmazonIcon,
   FlipkartIcon,
@@ -124,6 +129,140 @@ const SecondaryButton = styled(Link)`
     background: rgba(255, 255, 255, 0.2);
     transform: translateY(-2px);
   }
+`;
+
+const ExternalPromoButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  padding: 0.9rem 1.65rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+
+  &:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+  }
+`;
+
+const AshvaShowcaseSection = styled.section`
+  max-width: 1240px;
+  margin: 2.5rem auto 0;
+  padding: 0 2rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1rem;
+  }
+`;
+
+const AshvaShowcaseBox = styled.div`
+  background: linear-gradient(135deg, #ecfdf5 0%, #eef2ff 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.12);
+
+  @media (max-width: 768px) {
+    padding: 1.5rem 1.25rem;
+  }
+`;
+
+const AshvaShowcaseHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+`;
+
+const AshvaBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #059669;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: 9999px;
+  margin-bottom: 0.5rem;
+`;
+
+const AshvaShowcaseGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+`;
+
+const AshvaToolCard = styled.a`
+  background: #ffffff;
+  border: 1px solid #d1fae5;
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #10b981;
+    box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.18);
+  }
+`;
+
+const AshvaCardTop = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+`;
+
+const AshvaCardTitle = styled.h3`
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+`;
+
+const AshvaCardPill = styled.span`
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #047857;
+  background: #d1fae5;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+`;
+
+const AshvaCardDesc = styled.p`
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+  flex-grow: 1;
+`;
+
+const AshvaCardLinkHint = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #059669;
+  margin-top: 0.25rem;
 `;
 
 const Section = styled.section`
@@ -772,12 +911,97 @@ export default function HomePage() {
             <PrimaryButton href="/flipkart-label">
               Start Cropping Labels
             </PrimaryButton>
+            <ExternalPromoButton
+              href={`${ASHVA_CROP_BASE_URL}/`}
+              target="_blank"
+              rel="noopener"
+            >
+              <Sparkles size={17} />
+              Try Ashva Crop (crop.ashvainfo.co.in)
+              <ArrowUpRight size={17} />
+            </ExternalPromoButton>
             <SecondaryButton href="#tools-section">
               View All PDF Tools
             </SecondaryButton>
           </ButtonGroup>
         </HeroContent>
       </HeroSection>
+
+      {/* 1.5 Ashva Crop Sister-Site Showcase */}
+      <AshvaShowcaseSection aria-label="Ashva Crop Upgraded Shipping Label Tools">
+        <AshvaShowcaseBox>
+          <AshvaShowcaseHeader>
+            <div style={{ maxWidth: "700px" }}>
+              <AshvaBadge>
+                <Sparkles size={12} />
+                Featured Sister Platform · crop.ashvainfo.co.in
+              </AshvaBadge>
+              <h2
+                style={{
+                  fontSize: "1.65rem",
+                  fontWeight: 800,
+                  color: "#0f172a",
+                  marginBottom: "0.35rem",
+                }}
+              >
+                Ashva Crop — Fast A4-to-4×6 Thermal Label Suite
+              </h2>
+              <p
+                style={{
+                  color: "#334155",
+                  fontSize: "0.95rem",
+                  lineHeight: 1.55,
+                  margin: 0,
+                }}
+              >
+                Need a faster workflow or dedicated tools like the Meesho Invoice & Label Separator? Visit{" "}
+                <a
+                  href={`${ASHVA_CROP_BASE_URL}/`}
+                  target="_blank"
+                  rel="noopener"
+                  style={{ color: "#059669", fontWeight: 700, textDecoration: "underline" }}
+                >
+                  https://crop.ashvainfo.co.in/
+                </a>{" "}
+                — built by Ashva Infotech for Indian online sellers.
+              </p>
+            </div>
+            <ExternalPromoButton
+              href={`${ASHVA_CROP_BASE_URL}/`}
+              target="_blank"
+              rel="noopener"
+              style={{
+                background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
+                boxShadow: "0 4px 14px rgba(5, 150, 105, 0.3)",
+              }}
+            >
+              Open crop.ashvainfo.co.in
+              <ArrowUpRight size={18} />
+            </ExternalPromoButton>
+          </AshvaShowcaseHeader>
+
+          <AshvaShowcaseGrid>
+            {ASHVA_CROP_FEATURED_TOOLS.map((tool) => (
+              <AshvaToolCard
+                key={tool.url}
+                href={tool.url}
+                target="_blank"
+                rel="noopener"
+              >
+                <AshvaCardTop>
+                  <AshvaCardTitle>{tool.name}</AshvaCardTitle>
+                  <AshvaCardPill>{tool.badge}</AshvaCardPill>
+                </AshvaCardTop>
+                <AshvaCardDesc>{tool.desc}</AshvaCardDesc>
+                <AshvaCardLinkHint>
+                  {tool.url.replace("https://", "")}
+                  <ArrowUpRight size={14} />
+                </AshvaCardLinkHint>
+              </AshvaToolCard>
+            ))}
+          </AshvaShowcaseGrid>
+        </AshvaShowcaseBox>
+      </AshvaShowcaseSection>
 
       {/* 2. PDF Tools Grid Section */}
       <Section id="tools-section">
