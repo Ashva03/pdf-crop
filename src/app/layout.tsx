@@ -53,6 +53,38 @@ export default function RootLayout({
   return (
     <html lang="en" itemScope itemType="https://schema.org/WebSite">
       <head>
+        {/* Adcash Monetization Library & AutoTag */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
+          id="aclib"
+          type="text/javascript"
+          src="https://acscdn.com/script/aclib.js"
+        />
+        <script
+          id="adcash-autotag"
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                function runAdcash() {
+                  if (window.aclib && typeof window.aclib.runAutoTag === 'function') {
+                    window.aclib.runAutoTag({
+                      zoneId: 't3ak1mnrnw',
+                    });
+                  }
+                }
+                if (window.aclib) {
+                  runAdcash();
+                } else {
+                  var aclibScript = document.getElementById('aclib');
+                  if (aclibScript) {
+                    aclibScript.addEventListener('load', runAdcash);
+                  }
+                }
+              })();
+            `,
+          }}
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#4f46e5" />
         <meta name="msapplication-TileColor" content="#4f46e5" />
